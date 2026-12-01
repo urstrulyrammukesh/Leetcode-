@@ -2,7 +2,7 @@
 
 [![Run all solutions](https://github.com/urstrulyrammukesh/Leetcode-/actions/workflows/tests.yml/badge.svg)](https://github.com/urstrulyrammukesh/Leetcode-/actions/workflows/tests.yml)
 
-268 solutions in Python: LeetCode problems grouped by topic, 30 LeetCode Hard problems, and classic DSA problems. Every file runs its own tests:
+298 solutions in Python: LeetCode problems grouped by topic, 30 LeetCode Hard problems, and classic DSA problems. Every file runs its own tests:
 
 ```bash
 python3 leetcode/lc0033_search_rotated_sorted_array.py
@@ -15,9 +15,9 @@ Many of the newer solutions were written together with an AI pair programmer as 
 
 ## LeetCode by topic
 
-223 problems in 14 topics.
+253 problems in 14 topics.
 
-### Arrays & Hashing (37)
+### Arrays & Hashing (41)
 
 | # | Problem | Difficulty | Approach |
 |---|---------|------------|----------|
@@ -43,14 +43,18 @@ Many of the newer solutions were written together with an AI pair programmer as 
 | 119 | [Pascal's Triangle II](arrays/lc0119_pascals_triangle_ii.py) | Easy | One row updated in place from right to left (row[j] += row[j - 1]), then append 1 |
 | 128 | [Longest Consecutive Sequence](arrays/lc0128_longest_consecutive_sequence.py) | Medium | Put numbers in a set and only start counting at x when x - 1 is missing (the start of a run) |
 | 136 | [Single Number](arrays/lc0136_single_number.py) | Easy | XOR of all numbers: pairs cancel out (x ^ x = 0), only the single one is left |
+| 151 | [Reverse Words in a String](arrays/lc0151_reverse_words_in_a_string.py) | Medium | split() drops extra spaces; reverse the words and join with single spaces |
+| 165 | [Compare Version Numbers](arrays/lc0165_compare_version_numbers.py) | Medium | Compare the dot-separated parts as integers; a missing part counts as 0 |
 | 169 | [Majority Element](arrays/lc0169_majority_element.py) | Easy | Boyer-Moore voting. The majority survives every pairwise cancellation |
 | 189 | [Rotate Array](arrays/lc0189_rotate_array.py) | Medium | Reverse the whole array, then reverse the first k and the rest |
 | 205 | [Isomorphic Strings](arrays/lc0205_isomorphic_strings.py) | Easy | Map characters both ways; a clash in either map means the strings are not isomorphic |
 | 217 | [Contains Duplicate](arrays/lc0217_contains_duplicate.py) | Easy | A set drops repeats, so a duplicate exists when the set is smaller than the list |
 | 228 | [Summary Ranges](arrays/lc0228_summary_ranges.py) | Easy | Extend each run while the next number is one bigger; write "a->b" or just "a" |
+| 229 | [Majority Element II](arrays/lc0229_majority_element_ii.py) | Medium | Boyer-Moore voting with two candidates, then check each really appears more than n/3 times |
 | 238 | [Product of Array Except Self](arrays/lc0238_product_of_array_except_self.py) | Medium | Prefix products from the left, then multiply by suffix products from the right, no division |
 | 242 | [Valid Anagram](arrays/lc0242_valid_anagram.py) | Easy | Two strings are anagrams when every character appears the same number of times |
 | 274 | [H-Index](arrays/lc0274_h_index.py) | Medium | Counting sort of citations (capped at n), then walk down from n until h papers have h or more |
+| 289 | [Game of Life](arrays/lc0289_game_of_life.py) | Medium | In place with two bits per cell: bit 0 is now, bit 1 is next; shift right at the end |
 | 290 | [Word Pattern](arrays/lc0290_word_pattern.py) | Easy | Same idea as isomorphic strings, with letters on one side and words on the other |
 | 347 | [Top K Frequent Elements](arrays/lc0347_top_k_frequent_elements.py) | Medium | Bucket sort by frequency |
 | 380 | [Insert Delete GetRandom O(1)](arrays/lc0380_insert_delete_getrandom_o_1.py) | Medium | A list for random picks plus a map value -> index; delete by swapping with the last element |
@@ -59,12 +63,13 @@ Many of the newer solutions were written together with an AI pair programmer as 
 | 560 | [Subarray Sum Equals K](arrays/lc0560_subarray_sum_equals_k.py) | Medium | Count prefix sums seen so far; a subarray ending here sums to k when prefix - k was seen before |
 | 605 | [Can Place Flowers](arrays/lc0605_can_place_flowers.py) | Easy | Walk the bed and plant greedily wherever the spot and both neighbours are empty |
 
-### Two Pointers (14)
+### Two Pointers (15)
 
 | # | Problem | Difficulty | Approach |
 |---|---------|------------|----------|
 | 11 | [Container With Most Water](two_pointers/lc0011_container_with_most_water.py) | Medium | Two pointers at both ends |
 | 15 | [3Sum](two_pointers/lc0015_3sum.py) | Medium | Sort, fix one number, then two pointers on the rest |
+| 16 | [3Sum Closest](two_pointers/lc0016_3sum_closest.py) | Medium | Sort, fix one number, two pointers on the rest, keep the sum closest to the target |
 | 18 | [4Sum](two_pointers/lc0018_4sum.py) | Medium | Sort, fix two numbers with two loops, then two pointers on the rest, skipping duplicates |
 | 28 | [Find the Index of the First Occurrence in a String](two_pointers/lc0028_find_the_index_of_the_first_occurrence_in_a_string.py) | Easy | KMP: a prefix table lets the scan move forward only, never back |
 | 75 | [Sort Colors](two_pointers/lc0075_sort_colors.py) | Medium | Dutch national flag. Three pointers keep 0s on the left, 2s on the right, 1s in the middle |
@@ -78,12 +83,14 @@ Many of the newer solutions were written together with an AI pair programmer as 
 | 680 | [Valid Palindrome II](two_pointers/lc0680_valid_palindrome_ii.py) | Easy | Two pointers; on the first mismatch try skipping either the left or the right character |
 | 977 | [Squares of a Sorted Array](two_pointers/lc0977_squares_of_a_sorted_array.py) | Easy | The biggest square is at one of the two ends; fill the answer from the back |
 
-### Sliding Window (9)
+### Sliding Window (11)
 
 | # | Problem | Difficulty | Approach |
 |---|---------|------------|----------|
 | 3 | [Longest Substring Without Repeating Characters](sliding_window/lc0003_longest_substring_without_repeating_characters.py) | Medium | Keep the last index of each character; when a repeat appears inside the window, move the left edge past it |
 | 121 | [Best Time to Buy and Sell Stock](sliding_window/lc0121_best_time_to_buy_and_sell_stock.py) | Easy | Keep the lowest price seen so far |
+| 187 | [Repeated DNA Sequences](sliding_window/lc0187_repeated_dna_sequences.py) | Medium | Slide a 10-letter window; a set of seen windows finds the repeats |
+| 219 | [Contains Duplicate II](sliding_window/lc0219_contains_duplicate_ii.py) | Easy | Remember each value's last index; a repeat within k of it is the answer |
 | 424 | [Longest Repeating Character Replacement](sliding_window/lc0424_longest_repeating_character_replacement.py) | Medium | Sliding window. A window is fine while (length - count of its most common letter) <= k |
 | 438 | [Find All Anagrams in a String](sliding_window/lc0438_find_all_anagrams_in_a_string.py) | Medium | Fixed-size sliding window of letter counts |
 | 567 | [Permutation in String](sliding_window/lc0567_permutation_in_string.py) | Medium | Slide a window of len(s1) over s2 and compare letter counts |
@@ -92,7 +99,7 @@ Many of the newer solutions were written together with an AI pair programmer as 
 | 1004 | [Max Consecutive Ones III](sliding_window/lc1004_max_consecutive_ones_iii.py) | Medium | Longest window with at most k zeros: move the left edge whenever there are too many zeros |
 | 1423 | [Maximum Points You Can Obtain from Cards](sliding_window/lc1423_maximum_points_you_can_obtain_from_cards.py) | Medium | The cards left behind form a window of n - k; total minus the smallest such window |
 
-### Stack (12)
+### Stack (14)
 
 | # | Problem | Difficulty | Approach |
 |---|---------|------------|----------|
@@ -101,6 +108,8 @@ Many of the newer solutions were written together with an AI pair programmer as 
 | 71 | [Simplify Path](stack/lc0071_simplify_path.py) | Medium | Split on '/', push folder names, pop on '..', ignore '.' and empty parts |
 | 150 | [Evaluate Reverse Polish Notation](stack/lc0150_evaluate_reverse_polish_notation.py) | Medium | Push numbers on a stack |
 | 155 | [Min Stack](stack/lc0155_min_stack.py) | Medium | Store (value, minimum so far) pairs so getMin is the top pair's second item |
+| 225 | [Implement Stack using Queues](stack/lc0225_implement_stack_using_queues.py) | Easy | One queue: after each push, rotate the older items behind the new one |
+| 227 | [Basic Calculator II](stack/lc0227_basic_calculator_ii.py) | Medium | Push +/- numbers on a stack, apply * and / to the top right away, then sum the stack |
 | 232 | [Implement Queue using Stacks](stack/lc0232_implement_queue_using_stacks.py) | Easy | Push onto an in-stack; when popping, refill the out-stack only when it is empty (amortised O(1)) |
 | 394 | [Decode String](stack/lc0394_decode_string.py) | Medium | On '[' push the current text and repeat count; on ']' pop and repeat the inner text |
 | 402 | [Remove K Digits](stack/lc0402_remove_k_digits.py) | Medium | Monotonic increasing stack: pop bigger digits while removals remain, then strip leading zeros |
@@ -109,7 +118,7 @@ Many of the newer solutions were written together with an AI pair programmer as 
 | 739 | [Daily Temperatures](stack/lc0739_daily_temperatures.py) | Medium | Monotonic decreasing stack of indices |
 | 853 | [Car Fleet](stack/lc0853_car_fleet.py) | Medium | Go from the car nearest the target backwards |
 
-### Binary Search (14)
+### Binary Search (15)
 
 | # | Problem | Difficulty | Approach |
 |---|---------|------------|----------|
@@ -119,6 +128,7 @@ Many of the newer solutions were written together with an AI pair programmer as 
 | 81 | [Search in Rotated Sorted Array II](binary_search/lc0081_search_in_rotated_sorted_array_ii.py) | Medium | Binary search on the sorted half; when both ends equal the middle, shrink both ends by one |
 | 153 | [Find Minimum in Rotated Sorted Array](binary_search/lc0153_find_minimum_in_rotated_sorted_array.py) | Medium | Binary search against the right end |
 | 162 | [Find Peak Element](binary_search/lc0162_find_peak_element.py) | Medium | If nums[mid] < nums[mid + 1] a peak lies to the right, otherwise at mid or to the left |
+| 240 | [Search a 2D Matrix II](binary_search/lc0240_search_a_2d_matrix_ii.py) | Medium | Start top-right: too big moves left, too small moves down |
 | 278 | [First Bad Version](binary_search/lc0278_first_bad_version.py) | Easy | Binary search for the first version where isBadVersion is true |
 | 367 | [Valid Perfect Square](binary_search/lc0367_valid_perfect_square.py) | Easy | Binary search for an integer r with r * r == num, without using sqrt |
 | 540 | [Single Element in a Sorted Array](binary_search/lc0540_single_element_in_a_sorted_array.py) | Medium | Pairs start at even indexes before the single element; binary search on even mids |
@@ -128,7 +138,7 @@ Many of the newer solutions were written together with an AI pair programmer as 
 | 981 | [Time Based Key-Value Store](binary_search/lc0981_time_based_key_value_store.py) | Medium | Per key, keep timestamps (always increasing) and values in lists |
 | 1011 | [Capacity To Ship Packages Within D Days](binary_search/lc1011_capacity_to_ship_packages_within_d_days.py) | Medium | Binary search on the answer: the smallest capacity whose greedy loading needs at most `days` days |
 
-### Linked List (20)
+### Linked List (23)
 
 | # | Problem | Difficulty | Approach |
 |---|---------|------------|----------|
@@ -141,24 +151,29 @@ Many of the newer solutions were written together with an AI pair programmer as 
 | 83 | [Remove Duplicates from Sorted List](linked_list/lc0083_remove_duplicates_from_sorted_list.py) | Easy | Skip the next node while it holds the same value |
 | 86 | [Partition List](linked_list/lc0086_partition_list.py) | Medium | Build a 'smaller' list and a 'rest' list in one pass, then link them |
 | 92 | [Reverse Linked List II](linked_list/lc0092_reverse_linked_list_ii.py) | Medium | Walk to the node before `left`, then move each next node to the front of the sublist (head insertion) |
+| 138 | [Copy List with Random Pointer](linked_list/lc0138_copy_list_with_random_pointer.py) | Medium | Weave copies between the originals, set random via original.random.next, then unweave |
 | 141 | [Linked List Cycle](linked_list/lc0141_linked_list_cycle.py) | Easy | Floyd's tortoise and hare. A fast pointer catches the slow one only if there is a loop |
 | 142 | [Linked List Cycle II](linked_list/lc0142_linked_list_cycle_ii.py) | Medium | Floyd: after slow and fast meet, a pointer from the head and one from the meeting point meet at the cycle start |
 | 143 | [Reorder List](linked_list/lc0143_reorder_list.py) | Medium | Find the middle, reverse the second half, then weave the two halves together |
 | 146 | [LRU Cache](linked_list/lc0146_lru_cache.py) | Medium | An OrderedDict keeps keys in use order |
+| 147 | [Insertion Sort List](linked_list/lc0147_insertion_sort_list.py) | Medium | Insert each node into a sorted list behind a dummy head; restart the search only when needed |
 | 148 | [Sort List](linked_list/lc0148_sort_list.py) | Medium | Merge sort: split at the middle with slow/fast pointers, sort both halves, merge |
 | 160 | [Intersection of Two Linked Lists](linked_list/lc0160_intersection_of_two_linked_lists.py) | Easy | Two pointers that switch to the other list at the end meet at the intersection (or both reach None) |
 | 203 | [Remove Linked List Elements](linked_list/lc0203_remove_linked_list_elements.py) | Easy | Dummy head so the first node can be removed like any other |
 | 206 | [Reverse Linked List](linked_list/lc0206_reverse_linked_list.py) | Easy | Walk the list and point each node back at the previous one |
 | 234 | [Palindrome Linked List](linked_list/lc0234_palindrome_linked_list.py) | Easy | Find the middle with slow/fast pointers, reverse the second half, compare both halves |
+| 237 | [Delete Node in a Linked List](linked_list/lc0237_delete_node_in_a_linked_list.py) | Medium | Copy the next node's value into this one and unlink the next node |
 | 328 | [Odd Even Linked List](linked_list/lc0328_odd_even_linked_list.py) | Medium | Build the odd and even chains in one pass, then attach the even chain after the odd one |
 | 876 | [Middle of the Linked List](linked_list/lc0876_middle_of_the_linked_list.py) | Easy | Slow moves one step, fast moves two; when fast ends, slow is in the middle |
 
-### Trees (29)
+### Trees (37)
 
 | # | Problem | Difficulty | Approach |
 |---|---------|------------|----------|
 | 94 | [Binary Tree Inorder Traversal](trees/lc0094_binary_tree_inorder_traversal.py) | Easy | Iterative: go left as far as possible pushing nodes, then visit and turn right |
+| 95 | [Unique Binary Search Trees II](trees/lc0095_unique_binary_search_trees_ii.py) | Medium | Every value as root; combine all left and right subtrees of its ranges (memoised) |
 | 98 | [Validate Binary Search Tree](trees/lc0098_validate_binary_search_tree.py) | Medium | Pass down the allowed (low, high) range |
+| 99 | [Recover Binary Search Tree](trees/lc0099_recover_binary_search_tree.py) | Medium | Inorder walk finds the out-of-order pair(s); swap the first bad and last bad values |
 | 100 | [Same Tree](trees/lc0100_same_tree.py) | Easy | Two trees match if the roots match and both pairs of subtrees match |
 | 101 | [Symmetric Tree](trees/lc0101_symmetric_tree.py) | Easy | Two subtrees mirror each other when their roots match and outer/inner children mirror too |
 | 102 | [Binary Tree Level Order Traversal](trees/lc0102_binary_tree_level_order_traversal.py) | Medium | BFS with a queue, handling one whole level per loop |
@@ -166,14 +181,20 @@ Many of the newer solutions were written together with an AI pair programmer as 
 | 104 | [Maximum Depth of Binary Tree](trees/lc0104_maximum_depth_of_binary_tree.py) | Easy | Depth of a node is 1 + the deeper of its two subtrees |
 | 105 | [Construct Binary Tree from Preorder and Inorder Traversal](trees/lc0105_construct_binary_tree_from_preorder_and_inorder_traversal.py) | Medium | The next preorder value is the root |
 | 106 | [Construct Binary Tree from Inorder and Postorder Traversal](trees/lc0106_construct_binary_tree_from_inorder_and_postorder_traversal.py) | Medium | Postorder's last value is the root; its inorder position splits the subtrees (build right first) |
+| 107 | [Binary Tree Level Order Traversal II](trees/lc0107_binary_tree_level_order_traversal_ii.py) | Medium | BFS level by level, then reverse the levels |
 | 108 | [Convert Sorted Array to Binary Search Tree](trees/lc0108_convert_sorted_array_to_binary_search_tree.py) | Easy | The middle element becomes the root; build both halves the same way (height-balanced) |
+| 109 | [Convert Sorted List to Binary Search Tree](trees/lc0109_convert_sorted_list_to_binary_search_tree.py) | Medium | Count nodes, then build in inorder so each list node becomes the next root |
 | 110 | [Balanced Binary Tree](trees/lc0110_balanced_binary_tree.py) | Easy | DFS returns the height, or -1 as soon as any subtree is unbalanced |
 | 111 | [Minimum Depth of Binary Tree](trees/lc0111_minimum_depth_of_binary_tree.py) | Easy | BFS: the first leaf reached gives the minimum depth |
 | 112 | [Path Sum](trees/lc0112_path_sum.py) | Easy | Subtract each value on the way down; at a leaf the remainder must be zero |
 | 113 | [Path Sum II](trees/lc0113_path_sum_ii.py) | Medium | Backtracking DFS that keeps the current path and records it at leaves that hit the target |
 | 114 | [Flatten Binary Tree to Linked List](trees/lc0114_flatten_binary_tree_to_linked_list.py) | Medium | Move the left subtree to the right and hang the old right subtree under its rightmost node, O(1) space |
 | 116 | [Populating Next Right Pointers in Each Node](trees/lc0116_populating_next_right_pointers_in_each_node.py) | Medium | Walk each level through the next pointers already set and link the level below, O(1) space |
+| 117 | [Populating Next Right Pointers in Each Node II](trees/lc0117_populating_next_right_pointers_in_each_node_ii.py) | Medium | Walk each level by next pointers and link the level below with a dummy head and tail |
+| 129 | [Sum Root to Leaf Numbers](trees/lc0129_sum_root_to_leaf_numbers.py) | Medium | DFS carrying number * 10 + value; add it at every leaf |
 | 144 | [Binary Tree Preorder Traversal](trees/lc0144_binary_tree_preorder_traversal.py) | Easy | Iterative with a stack: visit the node, push right then left |
+| 145 | [Binary Tree Postorder Traversal](trees/lc0145_binary_tree_postorder_traversal.py) | Easy | Iterative root-right-left with a stack, reversed, gives left-right-root |
+| 173 | [Binary Search Tree Iterator](trees/lc0173_binary_search_tree_iterator.py) | Medium | Stack of the leftmost path; next() pops and pushes the left path of the right child |
 | 199 | [Binary Tree Right Side View](trees/lc0199_binary_tree_right_side_view.py) | Medium | BFS level by level and keep the last node of each level |
 | 226 | [Invert Binary Tree](trees/lc0226_invert_binary_tree.py) | Easy | Swap the left and right child of every node, recursively |
 | 230 | [Kth Smallest Element in a BST](trees/lc0230_kth_smallest_element_in_a_bst.py) | Medium | In-order traversal of a BST visits values in sorted order |
@@ -187,11 +208,12 @@ Many of the newer solutions were written together with an AI pair programmer as 
 | 700 | [Search in a Binary Search Tree](trees/lc0700_search_in_a_binary_search_tree.py) | Easy | Go left or right by comparing with the node value |
 | 1448 | [Count Good Nodes in Binary Tree](trees/lc1448_count_good_nodes_in_binary_tree.py) | Medium | DFS carrying the largest value seen on the path; a node is good when it is at least that big |
 
-### Heap / Priority Queue (8)
+### Heap / Priority Queue (9)
 
 | # | Problem | Difficulty | Approach |
 |---|---------|------------|----------|
 | 215 | [Kth Largest Element in an Array](heap/lc0215_kth_largest_element_in_an_array.py) | Medium | Keep a min-heap of the k largest numbers; its top is the answer |
+| 264 | [Ugly Number II](heap/lc0264_ugly_number_ii.py) | Medium | Three pointers: the next ugly number is the smallest of ugly[i]*2, ugly[j]*3, ugly[k]*5 |
 | 621 | [Task Scheduler](heap/lc0621_task_scheduler.py) | Medium | Formula: the most frequent task sets (maxCount - 1) frames of length n + 1, plus the tasks tied for the max |
 | 692 | [Top K Frequent Words](heap/lc0692_top_k_frequent_words.py) | Medium | Count words, then take the k smallest by (-count, word) so ties sort alphabetically |
 | 703 | [Kth Largest Element in a Stream](heap/lc0703_kth_largest_element_in_a_stream.py) | Easy | A min-heap of size k: the smallest of the k largest is the k-th largest |
@@ -290,7 +312,7 @@ Many of the newer solutions were written together with an AI pair programmer as 
 | 846 | [Hand of Straights](greedy/lc0846_hand_of_straights.py) | Medium | Always start a group at the smallest card left and take the next groupSize consecutive cards |
 | 860 | [Lemonade Change](greedy/lc0860_lemonade_change.py) | Easy | Keep counts of 5s and 10s; give change with a 10 first when possible |
 
-### Math & Bit Manipulation (15)
+### Math & Bit Manipulation (23)
 
 | # | Problem | Difficulty | Approach |
 |---|---------|------------|----------|
@@ -298,15 +320,23 @@ Many of the newer solutions were written together with an AI pair programmer as 
 | 9 | [Palindrome Number](math_bits/lc0009_palindrome_number.py) | Easy | Reverse only the second half of the digits and compare with the first half (no strings) |
 | 12 | [Integer to Roman](math_bits/lc0012_integer_to_roman.py) | Medium | Greedy over a table that includes the subtractive pairs (CM, XC, IV...) |
 | 13 | [Roman to Integer](math_bits/lc0013_roman_to_integer.py) | Easy | Add each symbol, but subtract it when a bigger symbol follows (like IV or XC) |
+| 29 | [Divide Two Integers](math_bits/lc0029_divide_two_integers.py) | Medium | Subtract divisor << bit from the dividend for bits 31 down to 0; clamp the overflow case |
 | 43 | [Multiply Strings](math_bits/lc0043_multiply_strings.py) | Medium | Grade-school multiplication: digit i times digit j goes to positions i+j and i+j+1 |
 | 50 | [Pow(x, n)](math_bits/lc0050_pow_x_n.py) | Medium | Fast exponentiation by squaring; a negative n means 1 / x^-n |
 | 66 | [Plus One](math_bits/lc0066_plus_one.py) | Easy | Add one from the right; 9 becomes 0 and carries, otherwise stop |
 | 67 | [Add Binary](math_bits/lc0067_add_binary.py) | Easy | Add from the right with a carry, one bit from each string |
+| 89 | [Gray Code](math_bits/lc0089_gray_code.py) | Medium | The i-th Gray code is i ^ (i >> 1) |
 | 137 | [Single Number II](math_bits/lc0137_single_number_ii.py) | Medium | Count each of the 32 bits; count % 3 is the single number's bit (fix the sign at the end) |
+| 172 | [Factorial Trailing Zeroes](math_bits/lc0172_factorial_trailing_zeroes.py) | Medium | Count factors of 5: n // 5 + n // 25 + n // 125 + ... |
 | 190 | [Reverse Bits](math_bits/lc0190_reverse_bits.py) | Easy | 32 times: shift the answer left and copy n's lowest bit into it |
 | 191 | [Number of 1 Bits](math_bits/lc0191_number_of_1_bits.py) | Easy | n & (n - 1) clears the lowest set bit; count how many times until zero |
 | 201 | [Bitwise AND of Numbers Range](math_bits/lc0201_bitwise_and_of_numbers_range.py) | Medium | Only the common binary prefix of left and right survives; shift until equal, shift back |
 | 202 | [Happy Number](math_bits/lc0202_happy_number.py) | Easy | Repeat 'sum of squared digits'; Floyd's cycle check stops at 1 or at a loop |
+| 204 | [Count Primes](math_bits/lc0204_count_primes.py) | Medium | Sieve of Eratosthenes, crossing out from p * p |
+| 223 | [Rectangle Area](math_bits/lc0223_rectangle_area.py) | Medium | Both areas minus the overlap (clamped at 0 in each direction) |
+| 231 | [Power of Two](math_bits/lc0231_power_of_two.py) | Easy | n > 0 and n & (n - 1) == 0: exactly one 1 bit |
+| 258 | [Add Digits](math_bits/lc0258_add_digits.py) | Easy | Digital root: 1 + (n - 1) % 9, or 0 for 0 |
+| 263 | [Ugly Number](math_bits/lc0263_ugly_number.py) | Easy | Divide out 2, 3 and 5; an ugly number ends at 1 |
 | 268 | [Missing Number](math_bits/lc0268_missing_number.py) | Easy | The sum 0..n minus the sum of the array is the missing number |
 | 338 | [Counting Bits](math_bits/lc0338_counting_bits.py) | Easy | bits[i] = bits[i >> 1] + (i & 1): drop the last bit, then add it back |
 
