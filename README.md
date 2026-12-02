@@ -2,7 +2,7 @@
 
 [![Run all solutions](https://github.com/urstrulyrammukesh/Leetcode-/actions/workflows/tests.yml/badge.svg)](https://github.com/urstrulyrammukesh/Leetcode-/actions/workflows/tests.yml)
 
-520 solutions in Python: LeetCode problems grouped by topic, 30 LeetCode Hard problems, and classic DSA problems. Every file runs its own tests:
+520 solutions in Python and 19 in SQL: LeetCode problems grouped by topic, 30 LeetCode Hard problems, and classic DSA problems. Every file runs its own tests:
 
 ```bash
 python3 leetcode/lc0033_search_rotated_sorted_array.py
@@ -561,6 +561,32 @@ Many of the newer solutions were written together with an AI pair programmer as 
 | 1545 | [Find Kth Bit in Nth Binary String](math_bits/lc1545_find_kth_bit_in_nth_binary_string.py) | Medium | S_n = S_(n-1) + 1 + reverse(invert(S_(n-1))): fold k into the left half, flipping a bit each time it was on the right |
 | 1979 | [Find Greatest Common Divisor of Array](math_bits/lc1979_find_greatest_common_divisor_of_array.py) | Easy | gcd of the smallest and the largest value |
 | 3115 | [Maximum Prime Difference](math_bits/lc3115_maximum_prime_difference.py) | Medium | Values are at most 100, so precompute the primes; the answer is the last prime index minus the first |
+
+## SQL (LeetCode Database quest, 5/5 levels)
+
+19 MySQL solutions, all accepted on LeetCode: joins, GROUP BY / HAVING, window functions and gaps-and-islands.
+
+| # | Problem | Difficulty | Approach |
+|---|---------|------------|----------|
+| 175 | [Combine Two Tables](sql/lc0175_combine_two_tables.sql) | Easy | LEFT JOIN keeps every person even without an address |
+| 178 | [Rank Scores](sql/lc0178_rank_scores.sql) | Medium | DENSE_RANK() window function: ties share a rank, no gaps |
+| 180 | [Consecutive Numbers](sql/lc0180_consecutive_numbers.sql) | Medium | Join the table to itself shifted by 1 and 2 ids with the same number |
+| 181 | [Employees Earning More Than Their Managers](sql/lc0181_employees_earning_more_than_their_managers.sql) | Easy | Self-join the table: each employee row next to its manager row |
+| 184 | [Department Highest Salary](sql/lc0184_department_highest_salary.sql) | Medium | Tuple IN against (department, max salary) keeps ties |
+| 262 | [Trips and Users](sql/lc0262_trips_and_users.sql) | Hard | Join both client and driver to non-banned users; cancellation rate = SUM(cancelled) / COUNT(*) per day |
+| 584 | [Find Customer Referee](sql/lc0584_find_customer_referee.sql) | Easy | NULL is not <> 2, so check IS NULL separately |
+| 585 | [Investments in 2016](sql/lc0585_investments_in_2016.sql) | Medium | Two IN filters: shared tiv_2015 value, unique (lat, lon) location |
+| 586 | [Customer Placing the Largest Number of Orders](sql/lc0586_customer_placing_the_largest_number_of_orders.sql) | Easy | GROUP BY customer, ORDER BY COUNT(*) DESC, LIMIT 1 |
+| 596 | [Classes With at Least 5 Students](sql/lc0596_classes_with_at_least_5_students.sql) | Easy | HAVING filters groups after GROUP BY |
+| 601 | [Human Traffic of Stadium](sql/lc0601_human_traffic_of_stadium.sql) | Hard | Gaps-and-islands: id - ROW_NUMBER() is constant across a run of consecutive ids; keep runs of length >= 3 |
+| 608 | [Tree Node](sql/lc0608_tree_node.sql) | Medium | CASE: no parent = Root, is someone's parent = Inner, else Leaf |
+| 620 | [Not Boring Movies](sql/lc0620_not_boring_movies.sql) | Easy | Filter odd ids and non-boring descriptions, sort by rating |
+| 1045 | [Customers Who Bought All Products](sql/lc1045_customers_who_bought_all_products.sql) | Medium | Distinct products per customer must equal the total number of products |
+| 1070 | [Product Sales Analysis III](sql/lc1070_product_sales_analysis_iii.sql) | Medium | Tuple IN against (product, first year) keeps every sale in that year |
+| 1141 | [User Activity for the Past 30 Days I](sql/lc1141_user_activity_for_the_past_30_days_i.sql) | Easy | Date range filter, then COUNT(DISTINCT user_id) per day |
+| 1193 | [Monthly Transactions I](sql/lc1193_monthly_transactions_i.sql) | Medium | DATE_FORMAT to month; conditional sums with SUM(condition) and SUM(IF(...)) |
+| 1280 | [Students and Examinations](sql/lc1280_students_and_examinations.sql) | Easy | CROSS JOIN every student with every subject, LEFT JOIN exams and count them |
+| 1341 | [Movie Rating](sql/lc1341_movie_rating.sql) | Medium | Two top-1 queries (most ratings, best February average) joined with UNION ALL |
 
 ## More LeetCode
 
