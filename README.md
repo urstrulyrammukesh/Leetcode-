@@ -2,7 +2,7 @@
 
 [![Run all solutions](https://github.com/urstrulyrammukesh/Leetcode-/actions/workflows/tests.yml/badge.svg)](https://github.com/urstrulyrammukesh/Leetcode-/actions/workflows/tests.yml)
 
-520 solutions in Python and 19 in SQL: LeetCode problems grouped by topic, 30 LeetCode Hard problems, and classic DSA problems. Every file runs its own tests:
+533 solutions in Python and 19 in SQL: LeetCode problems grouped by topic, 30 LeetCode Hard problems, and classic DSA problems. Every file runs its own tests:
 
 ```bash
 python3 leetcode/lc0033_search_rotated_sorted_array.py
@@ -15,9 +15,9 @@ Many of the newer solutions were written together with an AI pair programmer as 
 
 ## LeetCode by topic
 
-475 problems in 14 topics.
+488 problems in 14 topics.
 
-### Arrays & Hashing (102)
+### Arrays & Hashing (104)
 
 | # | Problem | Difficulty | Approach |
 |---|---------|------------|----------|
@@ -115,12 +115,14 @@ Many of the newer solutions were written together with an AI pair programmer as 
 | 1365 | [How Many Numbers Are Smaller Than the Current Number](arrays/lc1365_how_many_numbers_are_smaller_than_the_current_number.py) | Easy | Sort a copy; a value's first index in the sorted copy is how many numbers are smaller |
 | 1392 | [Longest Happy Prefix](arrays/lc1392_longest_happy_prefix.py) | Hard | KMP failure function: its last value is the longest proper prefix that is also a suffix |
 | 1470 | [Shuffle the Array](arrays/lc1470_shuffle_the_array.py) | Easy | Zip the first half with the second half and flatten the pairs |
+| 1476 | [Subrectangle Queries](arrays/lc1476_subrectangle_queries.py) | Medium | Record updates instead of applying them; a read checks updates newest-first and falls back to the original grid |
 | 1590 | [Make Sum Divisible by P](arrays/lc1590_make_sum_divisible_by_p.py) | Medium | Remove the shortest subarray whose sum % p equals total % p: prefix sums mod p with the last index of each remainder |
 | 1664 | [Ways to Make a Fair Array](arrays/lc1664_ways_to_make_a_fair_array.py) | Medium | Prefix sums of even and odd positions; removing index i swaps the parity of everything to its right |
 | 1700 | [Number of Students Unable to Eat Lunch](arrays/lc1700_number_of_students_unable_to_eat_lunch.py) | Easy | Order in the queue does not matter: count wanted sandwich types and stop at the first top sandwich nobody wants |
 | 1732 | [Find the Highest Altitude](arrays/lc1732_find_the_highest_altitude.py) | Easy | Running prefix sum of the gains; track the maximum (starting at 0) |
 | 1887 | [Reduction Operations to Make the Array Elements Equal](arrays/lc1887_reduction_operations_to_make_the_array_elements_equal.py) | Medium | Sort; each element costs as many operations as there are distinct smaller values |
 | 1929 | [Concatenation of Array](arrays/lc1929_concatenation_of_array.py) | Easy | The answer is nums followed by nums again |
+| 2043 | [Simple Bank System](arrays/lc2043_simple_bank_system.py) | Medium | Validate account numbers and balances before every operation; accounts are 1-indexed |
 | 2073 | [Time Needed to Buy Tickets](arrays/lc2073_time_needed_to_buy_tickets.py) | Easy | People up to k buy at most tickets[k] times, people after k at most tickets[k] - 1 times |
 | 2223 | [Sum of Scores of Built Strings](arrays/lc2223_sum_of_scores_of_built_strings.py) | Hard | Z-function: z[i] is the common prefix of s and s[i:], which is exactly each score; add them up |
 
@@ -201,7 +203,7 @@ Many of the newer solutions were written together with an AI pair programmer as 
 | 1475 | [Final Prices With a Special Discount in a Shop](stack/lc1475_final_prices_with_a_special_discount_in_a_shop.py) | Easy | Monotonic stack: the next price <= the current one pops it and becomes its discount |
 | 2940 | [Find Building Where Alice and Bob Can Meet](stack/lc2940_find_building_where_alice_and_bob_can_meet.py) | Hard | Answer easy queries directly; for the rest, sweep from the right with a monotonic stack and binary search the first taller building |
 
-### Binary Search (20)
+### Binary Search (22)
 
 | # | Problem | Difficulty | Approach |
 |---|---------|------------|----------|
@@ -221,10 +223,12 @@ Many of the newer solutions were written together with an AI pair programmer as 
 | 475 | [Heaters](binary_search/lc0475_heaters.py) | Medium | Sort heaters; for each house binary search the nearest heater on each side; the radius is the worst house |
 | 540 | [Single Element in a Sorted Array](binary_search/lc0540_single_element_in_a_sorted_array.py) | Medium | Pairs start at even indexes before the single element; binary search on even mids |
 | 704 | [Binary Search](binary_search/lc0704_binary_search.py) | Easy | Classic binary search on a closed range [lo, hi] |
+| 715 | [Range Module](binary_search/lc0715_range_module.py) | Hard | Keep a sorted flat list of interval boundaries; the parity of a bisect position tells if a point is inside a tracked range |
 | 852 | [Peak Index in a Mountain Array](binary_search/lc0852_peak_index_in_a_mountain_array.py) | Medium | Climb toward the bigger neighbour: if arr[mid] < arr[mid + 1] the peak is to the right |
 | 875 | [Koko Eating Bananas](binary_search/lc0875_koko_eating_bananas.py) | Medium | Binary search on the eating speed k |
 | 981 | [Time Based Key-Value Store](binary_search/lc0981_time_based_key_value_store.py) | Medium | Per key, keep timestamps (always increasing) and values in lists |
 | 1011 | [Capacity To Ship Packages Within D Days](binary_search/lc1011_capacity_to_ship_packages_within_d_days.py) | Medium | Binary search on the answer: the smallest capacity whose greedy loading needs at most `days` days |
+| 2080 | [Range Frequency Queries](binary_search/lc2080_range_frequency_queries.py) | Medium | Store the sorted positions of every value; a query is two binary searches in that value's list |
 
 ### Linked List (26)
 
@@ -410,16 +414,17 @@ Many of the newer solutions were written together with an AI pair programmer as 
 | 2642 | [Design Graph With Shortest Path Calculator](graphs/lc2642_design_graph_with_shortest_path_calculator.py) | Hard | Keep an adjacency list; each query runs Dijkstra and stops as soon as the target is popped |
 | 2685 | [Count the Number of Complete Components](graphs/lc2685_count_the_number_of_complete_components.py) | Medium | Union-find, then a component with k nodes is complete when it has k*(k-1)/2 edges |
 
-### Trie (4)
+### Trie (5)
 
 | # | Problem | Difficulty | Approach |
 |---|---------|------------|----------|
 | 208 | [Implement Trie (Prefix Tree)](trie/lc0208_implement_trie_prefix_tree.py) | Medium | Nested dicts, one level per letter; a special key marks the end of a word |
 | 211 | [Design Add and Search Words Data Structure](trie/lc0211_design_add_and_search_words_data_structure.py) | Medium | A trie; '.' branches into every child during search |
 | 720 | [Longest Word in Dictionary](trie/lc0720_longest_word_in_dictionary.py) | Medium | Go through words in sorted order; keep the longest word whose every prefix is also a word |
+| 1032 | [Stream of Characters](trie/lc1032_stream_of_characters.py) | Hard | Trie of the reversed words; after each new letter, walk the trie backwards over the most recent letters |
 | 1268 | [Search Suggestions System](trie/lc1268_search_suggestions_system.py) | Medium | Insert sorted words into a trie; each node keeps the first 3 words passing through it |
 
-### Dynamic Programming (50)
+### Dynamic Programming (51)
 
 | # | Problem | Difficulty | Approach |
 |---|---------|------------|----------|
@@ -473,6 +478,7 @@ Many of the newer solutions were written together with an AI pair programmer as 
 | 877 | [Stone Game](dp/lc0877_stone_game.py) | Medium | Interval DP on the score difference: best(i, j) = max(piles[i] - best(i+1, j), piles[j] - best(i, j-1)) |
 | 1143 | [Longest Common Subsequence](dp/lc1143_longest_common_subsequence.py) | Medium | 2-D DP. Matching characters extend the diagonal |
 | 1191 | [K-Concatenation Maximum Sum](dp/lc1191_k_concatenation_maximum_sum.py) | Medium | Kadane on two copies; if the whole array sums positive, the k-2 middle copies add their full sum |
+| 1866 | [Number of Ways to Rearrange Sticks With K Sticks Visible](dp/lc1866_number_of_ways_to_rearrange_sticks_with_k_sticks_visible.py) | Hard | Place the shortest stick last: at the front it is visible (dp[n-1][k-1]), anywhere else hidden (n-1 ways x dp[n-1][k]); Stirling numbers |
 
 ### Greedy (13)
 
@@ -492,7 +498,7 @@ Many of the newer solutions were written together with an AI pair programmer as 
 | 846 | [Hand of Straights](greedy/lc0846_hand_of_straights.py) | Medium | Always start a group at the smallest card left and take the next groupSize consecutive cards |
 | 860 | [Lemonade Change](greedy/lc0860_lemonade_change.py) | Easy | Keep counts of 5s and 10s; give change with a 10 first when possible |
 
-### Math & Bit Manipulation (65)
+### Math & Bit Manipulation (72)
 
 | # | Problem | Difficulty | Approach |
 |---|---------|------------|----------|
@@ -556,10 +562,17 @@ Many of the newer solutions were written together with an AI pair programmer as 
 | 504 | [Base 7](math_bits/lc0504_base_7.py) | Easy | Repeated divmod by 7 on the absolute value, then add the sign |
 | 507 | [Perfect Number](math_bits/lc0507_perfect_number.py) | Easy | Add divisor pairs (d, num // d) up to sqrt(num), starting from 1 |
 | 537 | [Complex Number Multiplication](math_bits/lc0537_complex_number_multiplication.py) | Medium | Parse a+bi and c+di, then (ac - bd) + (ad + bc)i |
+| 728 | [Self Dividing Numbers](math_bits/lc0728_self_dividing_numbers.py) | Easy | Check every number: no zero digit and divisible by each of its digits |
+| 812 | [Largest Triangle Area](math_bits/lc0812_largest_triangle_area.py) | Easy | Try every triple of points and use the shoelace formula for the area |
+| 883 | [Projection Area of 3D Shapes](math_bits/lc0883_projection_area_of_3d_shapes.py) | Easy | Top view = non-zero cells, front view = sum of row maxima, side view = sum of column maxima |
 | 932 | [Beautiful Array](math_bits/lc0932_beautiful_array.py) | Medium | Odds of a beautiful array followed by evens stay beautiful: build up with 2x-1 and 2x, then drop values > n |
+| 1015 | [Smallest Integer Divisible by K](math_bits/lc1015_smallest_integer_divisible_by_k.py) | Medium | Track only the remainder of 1, 11, 111, ... mod k; by pigeonhole a zero appears within k steps or never (never if k shares 2 or 5) |
 | 1492 | [The kth Factor of n](math_bits/lc1492_the_kth_factor_of_n.py) | Medium | Count divisors from 1 upward and return the k-th one |
+| 1502 | [Can Make Arithmetic Progression From Sequence](math_bits/lc1502_can_make_arithmetic_progression_from_sequence.py) | Easy | Sort; every neighbouring difference must equal the first one |
 | 1545 | [Find Kth Bit in Nth Binary String](math_bits/lc1545_find_kth_bit_in_nth_binary_string.py) | Medium | S_n = S_(n-1) + 1 + reverse(invert(S_(n-1))): fold k into the left half, flipping a bit each time it was on the right |
 | 1979 | [Find Greatest Common Divisor of Array](math_bits/lc1979_find_greatest_common_divisor_of_array.py) | Easy | gcd of the smallest and the largest value |
+| 2485 | [Find the Pivot Integer](math_bits/lc2485_find_the_pivot_integer.py) | Easy | 1+..+x = x+..+n means x*x = n(n+1)/2, so x is the integer square root of the total if it is a perfect square |
+| 2523 | [Closest Prime Numbers in Range](math_bits/lc2523_closest_prime_numbers_in_range.py) | Medium | Sieve of Eratosthenes up to right, then scan consecutive primes in [left, right] for the smallest gap |
 | 3115 | [Maximum Prime Difference](math_bits/lc3115_maximum_prime_difference.py) | Medium | Values are at most 100, so precompute the primes; the answer is the last prime index minus the first |
 
 ## SQL (LeetCode Database quest, 5/5 levels)
