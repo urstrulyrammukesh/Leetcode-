@@ -2,11 +2,21 @@
 
 [![Run all solutions](https://github.com/urstrulyrammukesh/Leetcode-/actions/workflows/tests.yml/badge.svg)](https://github.com/urstrulyrammukesh/Leetcode-/actions/workflows/tests.yml)
 
-533 solutions in Python and 19 in SQL: LeetCode problems grouped by topic, 30 LeetCode Hard problems, and classic DSA problems. Every file runs its own tests:
+540 solutions in Python and 19 in SQL: LeetCode problems grouped by topic, 30 LeetCode Hard problems, and classic DSA problems. Every file runs its own tests:
 
 ```bash
 python3 leetcode/lc0033_search_rotated_sorted_array.py
 ```
+
+## LeetCode Quests completed
+
+| Quest | Levels |
+|---|---|
+| Data Structures & Algorithms | 35/35 |
+| Database (SQL) | 5/5 |
+| System & Software Design | 5/5 |
+| Maths | 7/7 |
+| 2026 Spring Sprint | 9/9 |
 
 ## How I use this repo
 
@@ -15,7 +25,7 @@ Many of the newer solutions were written together with an AI pair programmer as 
 
 ## LeetCode by topic
 
-488 problems in 14 topics.
+495 problems in 14 topics.
 
 ### Arrays & Hashing (104)
 
@@ -172,7 +182,7 @@ Many of the newer solutions were written together with an AI pair programmer as 
 | 1358 | [Number of Substrings Containing All Three Characters](sliding_window/lc1358_number_of_substrings_containing_all_three_characters.py) | Medium | For each end index, every start up to the smallest last-seen index of a, b, c gives a valid substring |
 | 1423 | [Maximum Points You Can Obtain from Cards](sliding_window/lc1423_maximum_points_you_can_obtain_from_cards.py) | Medium | The cards left behind form a window of n - k; total minus the smallest such window |
 
-### Stack (26)
+### Stack (29)
 
 | # | Problem | Difficulty | Approach |
 |---|---------|------------|----------|
@@ -199,8 +209,11 @@ Many of the newer solutions were written together with an AI pair programmer as 
 | 735 | [Asteroid Collision](stack/lc0735_asteroid_collision.py) | Medium | Stack of survivors; a left-moving asteroid destroys smaller right-movers on top of the stack |
 | 739 | [Daily Temperatures](stack/lc0739_daily_temperatures.py) | Medium | Monotonic decreasing stack of indices |
 | 853 | [Car Fleet](stack/lc0853_car_fleet.py) | Medium | Go from the car nearest the target backwards |
+| 1209 | [Remove All Adjacent Duplicates in String II](stack/lc1209_remove_all_adjacent_duplicates_in_string_ii.py) | Medium | Stack of [character, run length]; pop a run as soon as it reaches k |
+| 1249 | [Minimum Remove to Make Valid Parentheses](stack/lc1249_minimum_remove_to_make_valid_parentheses.py) | Medium | Stack of open-bracket indexes: drop a ')' with no partner, and drop every '(' still on the stack at the end |
 | 1441 | [Build an Array With Stack Operations](stack/lc1441_build_an_array_with_stack_operations.py) | Medium | Walk 1..n; numbers not in target get Push then Pop, numbers in target get Push |
 | 1475 | [Final Prices With a Special Discount in a Shop](stack/lc1475_final_prices_with_a_special_discount_in_a_shop.py) | Easy | Monotonic stack: the next price <= the current one pops it and becomes its discount |
+| 1944 | [Number of Visible People in a Queue](stack/lc1944_number_of_visible_people_in_a_queue.py) | Hard | Scan from the right with a decreasing stack: everyone shorter you pop is visible, plus the first taller one left on the stack |
 | 2940 | [Find Building Where Alice and Bob Can Meet](stack/lc2940_find_building_where_alice_and_bob_can_meet.py) | Hard | Answer easy queries directly; for the rest, sweep from the right with a monotonic stack and binary search the first taller building |
 
 ### Binary Search (22)
@@ -261,7 +274,7 @@ Many of the newer solutions were written together with an AI pair programmer as 
 | 445 | [Add Two Numbers II](linked_list/lc0445_add_two_numbers_ii.py) | Medium | Push digits on stacks, add from the top, build the answer from the front |
 | 876 | [Middle of the Linked List](linked_list/lc0876_middle_of_the_linked_list.py) | Easy | Slow moves one step, fast moves two; when fast ends, slow is in the middle |
 
-### Trees (53)
+### Trees (54)
 
 | # | Problem | Difficulty | Approach |
 |---|---------|------------|----------|
@@ -315,6 +328,7 @@ Many of the newer solutions were written together with an AI pair programmer as 
 | 687 | [Longest Univalue Path](trees/lc0687_longest_univalue_path.py) | Medium | Post-order: each node returns the longest same-value arm going down; the best path joins the left and right arms |
 | 700 | [Search in a Binary Search Tree](trees/lc0700_search_in_a_binary_search_tree.py) | Easy | Go left or right by comparing with the node value |
 | 701 | [Insert into a Binary Search Tree](trees/lc0701_insert_into_a_binary_search_tree.py) | Medium | Walk down the BST comparing with each node and hang the new node on the first empty child |
+| 1339 | [Maximum Product of Splitted Binary Tree](trees/lc1339_maximum_product_of_splitted_binary_tree.py) | Medium | Compute every subtree sum (iteratively, deep trees are fine); cutting above a subtree gives sum * (total - sum) |
 | 1448 | [Count Good Nodes in Binary Tree](trees/lc1448_count_good_nodes_in_binary_tree.py) | Medium | DFS carrying the largest value seen on the path; a node is good when it is at least that big |
 | 2196 | [Create Binary Tree From Descriptions](trees/lc2196_create_binary_tree_from_descriptions.py) | Medium | Create every node in a map and link the children; the root is the only parent that is never a child |
 | 2236 | [Root Equals Sum of Children](trees/lc2236_root_equals_sum_of_children.py) | Easy | The tree has exactly three nodes, so compare root.val with the two children directly |
@@ -366,7 +380,7 @@ Many of the newer solutions were written together with an AI pair programmer as 
 | 526 | [Beautiful Arrangement](backtracking/lc0526_beautiful_arrangement.py) | Medium | Fill positions 1..n in order with a bitmask of used numbers, memoised on the mask |
 | 1415 | [The k-th Lexicographical String of All Happy Strings of Length n](backtracking/lc1415_the_k_th_lexicographical_string_of_all_happy_strings_of_length_n.py) | Medium | Each position after the first has 2 choices, so pick each letter by dividing k by the size of the remaining block |
 
-### Graphs (43)
+### Graphs (44)
 
 | # | Problem | Difficulty | Approach |
 |---|---------|------------|----------|
@@ -413,6 +427,7 @@ Many of the newer solutions were written together with an AI pair programmer as 
 | 2508 | [Add Edges to Make Degrees of All Nodes Even](graphs/lc2508_add_edges_to_make_degrees_of_all_nodes_even.py) | Hard | Only 0, 2 or 4 odd-degree nodes can be fixed with two edges; check the possible pairings against existing edges |
 | 2642 | [Design Graph With Shortest Path Calculator](graphs/lc2642_design_graph_with_shortest_path_calculator.py) | Hard | Keep an adjacency list; each query runs Dijkstra and stops as soon as the target is popped |
 | 2685 | [Count the Number of Complete Components](graphs/lc2685_count_the_number_of_complete_components.py) | Medium | Union-find, then a component with k nodes is complete when it has k*(k-1)/2 edges |
+| 2858 | [Minimum Edge Reversals So Every Node Is Reachable](graphs/lc2858_minimum_edge_reversals_so_every_node_is_reachable.py) | Hard | Rerooting: count reversals for root 0 with one BFS; moving the root across an edge changes the answer by +1 or -1 |
 
 ### Trie (5)
 
@@ -498,7 +513,7 @@ Many of the newer solutions were written together with an AI pair programmer as 
 | 846 | [Hand of Straights](greedy/lc0846_hand_of_straights.py) | Medium | Always start a group at the smallest card left and take the next groupSize consecutive cards |
 | 860 | [Lemonade Change](greedy/lc0860_lemonade_change.py) | Easy | Keep counts of 5s and 10s; give change with a 10 first when possible |
 
-### Math & Bit Manipulation (72)
+### Math & Bit Manipulation (74)
 
 | # | Problem | Difficulty | Approach |
 |---|---------|------------|----------|
@@ -567,12 +582,14 @@ Many of the newer solutions were written together with an AI pair programmer as 
 | 883 | [Projection Area of 3D Shapes](math_bits/lc0883_projection_area_of_3d_shapes.py) | Easy | Top view = non-zero cells, front view = sum of row maxima, side view = sum of column maxima |
 | 932 | [Beautiful Array](math_bits/lc0932_beautiful_array.py) | Medium | Odds of a beautiful array followed by evens stay beautiful: build up with 2x-1 and 2x, then drop values > n |
 | 1015 | [Smallest Integer Divisible by K](math_bits/lc1015_smallest_integer_divisible_by_k.py) | Medium | Track only the remainder of 1, 11, 111, ... mod k; by pigeonhole a zero appears within k steps or never (never if k shares 2 or 5) |
+| 1386 | [Cinema Seat Allocation](math_bits/lc1386_cinema_seat_allocation.py) | Medium | Only rows with reservations matter: store each as a bitmask and test the three 4-seat blocks; empty rows fit 2 families |
 | 1492 | [The kth Factor of n](math_bits/lc1492_the_kth_factor_of_n.py) | Medium | Count divisors from 1 upward and return the k-th one |
 | 1502 | [Can Make Arithmetic Progression From Sequence](math_bits/lc1502_can_make_arithmetic_progression_from_sequence.py) | Easy | Sort; every neighbouring difference must equal the first one |
 | 1545 | [Find Kth Bit in Nth Binary String](math_bits/lc1545_find_kth_bit_in_nth_binary_string.py) | Medium | S_n = S_(n-1) + 1 + reverse(invert(S_(n-1))): fold k into the left half, flipping a bit each time it was on the right |
 | 1979 | [Find Greatest Common Divisor of Array](math_bits/lc1979_find_greatest_common_divisor_of_array.py) | Easy | gcd of the smallest and the largest value |
 | 2485 | [Find the Pivot Integer](math_bits/lc2485_find_the_pivot_integer.py) | Easy | 1+..+x = x+..+n means x*x = n(n+1)/2, so x is the integer square root of the total if it is a perfect square |
 | 2523 | [Closest Prime Numbers in Range](math_bits/lc2523_closest_prime_numbers_in_range.py) | Medium | Sieve of Eratosthenes up to right, then scan consecutive primes in [left, right] for the smallest gap |
+| 2571 | [Minimum Operations to Reduce an Integer to 0](math_bits/lc2571_minimum_operations_to_reduce_an_integer_to_0.py) | Medium | Greedy on bits: a lone 1 is removed with -1, a run of 1s (ending in 11) is cheaper to turn into one carry with +1 |
 | 3115 | [Maximum Prime Difference](math_bits/lc3115_maximum_prime_difference.py) | Medium | Values are at most 100, so precompute the primes; the answer is the last prime index minus the first |
 
 ## SQL (LeetCode Database quest, 5/5 levels)
