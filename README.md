@@ -2,7 +2,7 @@
 
 [![Run all solutions](https://github.com/urstrulyrammukesh/Leetcode-/actions/workflows/tests.yml/badge.svg)](https://github.com/urstrulyrammukesh/Leetcode-/actions/workflows/tests.yml)
 
-540 solutions in Python and 19 in SQL: LeetCode problems grouped by topic, 30 LeetCode Hard problems, and classic DSA problems. Every file runs its own tests:
+542 solutions in Python and 19 in SQL: LeetCode problems grouped by topic, 30 LeetCode Hard problems, and classic DSA problems. Every file runs its own tests:
 
 ```bash
 python3 leetcode/lc0033_search_rotated_sorted_array.py
@@ -25,7 +25,7 @@ Many of the newer solutions were written together with an AI pair programmer as 
 
 ## LeetCode by topic
 
-495 problems in 14 topics.
+497 problems in 14 topics.
 
 ### Arrays & Hashing (104)
 
@@ -380,7 +380,7 @@ Many of the newer solutions were written together with an AI pair programmer as 
 | 526 | [Beautiful Arrangement](backtracking/lc0526_beautiful_arrangement.py) | Medium | Fill positions 1..n in order with a bitmask of used numbers, memoised on the mask |
 | 1415 | [The k-th Lexicographical String of All Happy Strings of Length n](backtracking/lc1415_the_k_th_lexicographical_string_of_all_happy_strings_of_length_n.py) | Medium | Each position after the first has 2 choices, so pick each letter by dividing k by the size of the remaining block |
 
-### Graphs (44)
+### Graphs (46)
 
 | # | Problem | Difficulty | Approach |
 |---|---------|------------|----------|
@@ -410,9 +410,11 @@ Many of the newer solutions were written together with an AI pair programmer as 
 | 841 | [Keys and Rooms](graphs/lc0841_keys_and_rooms.py) | Medium | DFS from room 0 collecting keys; check every room was visited |
 | 913 | [Cat and Mouse](graphs/lc0913_cat_and_mouse.py) | Hard | Retrograde BFS over (mouse, cat, turn) states from the known wins; a state loses only when every move from it loses |
 | 952 | [Largest Component Size by Common Factor](graphs/lc0952_largest_component_size_by_common_factor.py) | Hard | Union each number with its prime factors (as separate keys); the biggest union-find group is the answer |
+| 1061 | [Lexicographically Smallest Equivalent String](graphs/lc1061_lexicographically_smallest_equivalent_string.py) | Medium | Union-find over 26 letters with the smaller letter always the root, so find(c) is the smallest equivalent letter |
 | 994 | [Rotting Oranges](graphs/lc0994_rotting_oranges.py) | Medium | Multi-source BFS starting from every rotten orange at once |
 | 1091 | [Shortest Path in Binary Matrix](graphs/lc1091_shortest_path_in_binary_matrix.py) | Medium | BFS over 0-cells in 8 directions; the first arrival at the corner is the shortest path |
 | 1129 | [Shortest Path with Alternating Colors](graphs/lc1129_shortest_path_with_alternating_colors.py) | Medium | BFS over (node, colour of the next edge); the first time a node is reached is its distance |
+| 1202 | [Smallest String With Swaps](graphs/lc1202_smallest_string_with_swaps.py) | Medium | Union-find over the swap pairs; inside each component, sort the indices and letters and put the smallest letters at the smallest indices |
 | 1311 | [Get Watched Videos by Your Friends](graphs/lc1311_get_watched_videos_by_your_friends.py) | Medium | BFS exactly `level` steps from id, count the videos of that frontier, sort by (count, name) |
 | 1334 | [Find the City With the Smallest Number of Neighbors at a Threshold Distance](graphs/lc1334_find_the_city_with_the_smallest_number_of_neighbors_at_a_threshold_distance.py) | Medium | Floyd-Warshall for all-pairs distances, then pick the city with the fewest reachable cities (ties go to the larger index) |
 | 1489 | [Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree](graphs/lc1489_find_critical_and_pseudo_critical_edges_in_minimum_spanning_tree.py) | Hard | Kruskal's MST weight as a baseline; an edge is critical if skipping it raises the weight, pseudo-critical if forcing it keeps the weight |
